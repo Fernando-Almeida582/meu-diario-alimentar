@@ -1,0 +1,59 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validAmount(data, key, minimum) {
+      return !(key in data)
+        || (data[key] is number && data[key] >= minimum && data[key] <= 1000000);
+    }
+
+    function validNutrition(data, minimum) {
+      return validAmount(data, 'grams', minimum) && validAmount(data, 'kcal', minimum)
+        && validAmount(data, 'carbs', minimum) && validAmount(data, 'fat', minimum);
+    }
+
+    function validPeriod(period) {
+      return period in ['day', 'week', 'month']
+        || period.matches('^range_[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function validEntry(data) {
+      return data.keys().hasOnly([
+          'food', 'grams', 'kcal', 'carbs', 'fat', 'day', 'loggedAt',
+          'message', 'estimateNote', 'proteinUnknown'
+        ])
+        && data.food is string && data.food.size() <= 100
+        && 'grams' in data && validNutrition(data, 0)
+        && data.day is string && data.day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.loggedAt is timestamp
+        && (!('proteinUnknown' in data) || data.proteinUnknown is bool)
+        && (!('message' in data) || (data.message is string && data.message.size() <= 4800))
+        && (!('estimateNote' in data) || (data.estimateNote is string && data.estimateNote.size() <= 1200));
+    }
+
+    match /users/{uid}/entries/{entryId} {
+      allow read, delete: if owns(uid);
+      allow create: if owns(uid) && validEntry(request.resource.data);
+      allow update: if owns(uid) && validEntry(request.resource.data)
+        && request.resource.data.loggedAt == resource.data.loggedAt;
+    }
+
+    match /users/{uid}/goals/{period} {
+      allow read, delete: if owns(uid);
+      allow create, update: if owns(uid) && validPeriod(period)
+        && request.resource.data.keys().hasOnly(['grams'])
+        && 'grams' in request.resource.data && validAmount(request.resource.data, 'grams', 0.01);
+    }
+
+    match /users/{uid}/nutritionGoals/{period} {
+      allow read, delete: if owns(uid);
+      allow create, update: if owns(uid) && validPeriod(period)
+        && request.resource.data.keys().hasOnly(['grams', 'kcal', 'carbs', 'fat'])
+        && validNutrition(request.resource.data, 0.01);
+    }
+  }
+}
