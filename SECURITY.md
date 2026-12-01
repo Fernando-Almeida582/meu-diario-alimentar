@@ -6,7 +6,7 @@ Configurações públicas Firebase, IDs OAuth e chaves reCAPTCHA são distribuí
 
 ## Acesso
 
-Mantenha o repositório privado na conta Fernando-Almeida582, com o proprietário como único usuário com escrita. Revise colaboradores, convites, deploy keys e GitHub Apps. CODEOWNERS identifica o responsável pelo código. A autorização de escrita é aplicada pelo GitHub. Proteções adicionais de branches podem depender do plano contratado.
+O repositório público pertence à conta Fernando-Almeida582, com o proprietário como único usuário com escrita. A visibilidade pública permite leitura e forks do código. Revise colaboradores, convites, deploy keys e GitHub Apps. CODEOWNERS identifica o responsável pelo código. A autorização de escrita é aplicada pelo GitHub. Proteções adicionais de branches podem depender do plano contratado.
 
 ## Verificar
 

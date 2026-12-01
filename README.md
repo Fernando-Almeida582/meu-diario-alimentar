@@ -28,7 +28,7 @@ Refeições ficam em `users/{uid}/entries`, metas em `users/{uid}/nutritionGoals
 
 ## Enviar alterações
 
-O repositório deve permanecer privado e ter o proprietário Fernando-Almeida582 como único usuário com escrita. Revise colaboradores, convites, deploy keys e GitHub Apps antes de conceder acesso. CODEOWNERS identifica o responsável. O bloqueio de escrita é aplicado pelas permissões do GitHub.
+O repositório é público e o proprietário Fernando-Almeida582 é o único usuário com escrita. Qualquer pessoa pode consultar ou criar um fork do código. Revise colaboradores, convites, deploy keys e GitHub Apps antes de conceder acesso. CODEOWNERS identifica o responsável. O bloqueio de escrita é aplicado pelas permissões do GitHub.
 
 ```sh
 python3 scripts/check_secrets.py --all
@@ -50,3 +50,13 @@ cd ../web
 npm ci
 npm run build
 ```
+
+## Chat e custos da IA
+
+O chat tem integração real com Gemini via Firebase AI Logic. Seu funcionamento depende da configuração do Firebase e App Check e da disponibilidade do modelo e da cota. Rodar em desenvolvimento também pode consumir cota da API.
+
+O clone público contém exemplos de configuração. Para executar o chat, configure seu próprio Firebase ou obtenha autorização do proprietário para usar o projeto existente. Publicar ou clonar o código por si só não executa chamadas à IA.
+
+A Gemini Developer API oferece acesso gratuito limitado em projetos Spark sem conta de faturamento vinculada, conforme modelo e recurso. Com faturamento vinculado, chamadas podem ser cobradas. Verifique plano e cotas antes de habilitar a IA.
+
+[Preços do Firebase AI Logic](https://firebase.google.com/docs/ai-logic/pricing)
