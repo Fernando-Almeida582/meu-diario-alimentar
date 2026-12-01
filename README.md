@@ -38,7 +38,7 @@ git commit -m "Descreva a alteração"
 git push origin main
 ```
 
-O hook inspeciona o conteúdo staged antes de criar o commit. Habilite-o em cada clone com `git config core.hooksPath .githooks`. Consulte [SECURITY.md](SECURITY.md).
+O hook inspeciona o conteúdo staged antes de criar o commit. Habilite-o em cada clone com `git config core.hooksPath .githooks`.
 
 ## Verificar
 
